@@ -5,10 +5,6 @@ and intercellular signaling landscapes in 2D and 3D tissue systems
 ## Installation
 Install from PyPI by ```python pip install comflow```or install from source by cd to this directory and ```python pip install ```.
 
-[Optional] Install tradeSeq in R to analyze the CCC differentially expressed genes.
-Currently, tradeSeq version 1.0.1 with R version 3.6.3 has been tested to work.
-In order for the R-python interface to work properly, rpy2==3.4.2 and anndata2ri==1.0.6 should be installed. To use this feature, install from PyPI by ```python pip install comflow[tradeSeq]``` or from source by ```python pip install .[tradeSeq]```.
-
 ## Usage
 ### Basic usage
 ```python
