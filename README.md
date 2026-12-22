@@ -1,6 +1,10 @@
 # ComFlow
 ComFlow: an optimal transport framework for deciphering intra- and intercellular signaling landscapes in 2D and 3D tissue systems
 
+**Inputs:** Ligand–receptor (LR) database, downstream signaling pathway database, and spatial transcriptomics (ST) datasets.
+
+**Outputs:** Cell–cell communication strengths for individual LR pairs; intracellular signaling strength of each receptor in each cell; cell type–pair communication strengths and their statistical significance (*p*-values); and ligand–target regulatory strengths.
+
 ![ComFlow pipeline](docs/figures/pipelinefig.png)
 
 ## Installation
@@ -8,7 +12,7 @@ Install from PyPI by ```python pip install comflow```or install from source by c
 
 ## Usage
 ### Basic usage
-Import packages
+*Import packages*
 
 ```python
 import comflow as cf
@@ -21,12 +25,12 @@ Load a spatial dataset
 adata = sc.datasets.visium_sge(sample_id='V1_Mouse_Brain_Sagittal_Posterior')
 adata.var_names_make_unique()
 ```
-Basic processing
+*Basic processing*
 ```python
 sc.pp.normalize_total(adata, inplace=True)
 sc.pp.log1p(adata)
 ```
-Specify ligand-receptor pairs
+*Specify ligand-receptor pairs*
 
 ```python
 LR=np.array([['Tgfb1', 'Tgfbr1_Tgfbr2', 'Tgfb_pathway'],['Tgfb2', 'Tgfbr1_Tgfbr2', 'Tgfb_pathway'],['Tgfb3', 'Tgfbr1_Tgfbr2', 'Tgfb_pathway']],dtype=str)
@@ -34,12 +38,12 @@ df_ligrec = pd.DataFrame(data=LR)
 ```
 (or use pairs from a ligand-receptor database ```python df_ligrec=ct.pp.ligand_receptor_database(database='CellChat', species='mouse')```.)
 
-Specify downstream pathways 
+*Specify downstream pathway*
 ```python
 DSdatabaseN = 'pathways'
 pathways = cf.pp.downstream_database(DSdatabase=DSdatabaseN)
 ```
-Construct CCC networks
+*Construct CCC networks*
 Use collective optimal transport to construct CCC networks for the ligand-receptor pairs with a spatial distance constraint of 200 (coupling between cells with distance greater than 200 is prohibited). For example, the spot-by-spot matrix for the pair Tgfb1 (ligand) and Tgfbr1_Tgfbr2 (receptor)is stored in adata.obsp['comflow-user_database-Tgfb1-Tgfbr1_Tgfbr2']. The total sent or received signal for each pair is stored in adata.obsm['comflow-user_database-sum-sender'] and adata.obsm['comflow-user_database-sum-receiver'].
 ```python
 cf.tl.spatial_communication(adata,
