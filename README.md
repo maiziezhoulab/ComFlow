@@ -53,4 +53,4 @@ cf.tl.spatial_communication(adata,
 See detailed documentation and examples at [https://comflow.readthedocs.io/en/latest/index.html.](https://comflow.readthedocs.io/en/latest/index.html.)
 
 ## References
-Xie, M. B., Zhu, Y., Hu, Y., Kim, M., Liu, Y. H., Huang, J., Li, B., Rafat, M., Meltzer,S., Hwang, T. H., Cang, Z., Zhao, Y., Zhou, X. M.. ComFlow: an optimal transport framework for deciphering intra- and intercellular signaling landscapes in 2D and 3D tissue systems. 
+Xie, M. B., Zhu, Y., Hu, Y., Kim, M., Liu, Y. H., Huang, J., Li, B., Rafat, M., Meltzer,S., Hwang, T. H., Cang, Z., Zhao, Y., Zhou, X. M.. ComFlow: an optimal transport framework for deciphering intra- and intercellular signaling landscapes in 2D and 3D tissue systems. *https://www.biorxiv.org/content/10.64898/2026.12.18.775275v1*
