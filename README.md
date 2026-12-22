@@ -1,11 +1,9 @@
 # ComFlow
 ComFlow: an optimal transport framework for deciphering intra- and intercellular signaling landscapes in 2D and 3D tissue systems
-
+![ComFlow pipeline](docs/figures/pipelinefig.png)
 **Inputs:** Ligand–receptor (LR) database, downstream signaling pathway database, and spatial transcriptomics (ST) datasets.
 
 **Outputs:** Cell–cell communication strengths for individual LR pairs; intracellular signaling strength of each receptor in each cell; cell type–pair communication strengths and their statistical significance (*p*-values); and ligand–target regulatory strengths.
-
-![ComFlow pipeline](docs/figures/pipelinefig.png)
 
 ## Installation
 Install from PyPI by ```python pip install comflow```or install from source by cd to this directory and ```python pip install ```.
