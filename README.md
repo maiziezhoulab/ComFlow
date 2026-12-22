@@ -7,9 +7,9 @@ Install from PyPI by ```python pip install comflow```or install from source by c
 
 ## Usage
 ### Basic usage
-```python
 Import packages
 
+```python
 import comflow as cf
 import scanpy as sc
 import pandas as pd
