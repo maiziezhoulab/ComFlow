@@ -1,5 +1,6 @@
 # ComFlow
 ComFlow: an optimal transport framework for deciphering intra- and intercellular signaling landscapes in 2D and 3D tissue systems
+
 ![ComFlow pipeline](docs/figures/pipelinefig.png)
 **Inputs:** Ligand–receptor (LR) database, downstream signaling pathway database, and spatial transcriptomics (ST) datasets.
 
