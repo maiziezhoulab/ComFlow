@@ -1,6 +1,7 @@
 # ComFlow
-ComFlow: an optimal transport framework for deciphering intra-
-and intercellular signaling landscapes in 2D and 3D tissue systems
+ComFlow: an optimal transport framework for deciphering intra- and intercellular signaling landscapes in 2D and 3D tissue systems
+
+![ComFlow pipeline](docs/figures/pipelinefig.png)
 
 ## Installation
 Install from PyPI by ```python pip install comflow```or install from source by cd to this directory and ```python pip install ```.
