@@ -3,7 +3,7 @@
 # 3D model of ComFlow
 Our 3D reconstruction framework consists of three main steps: joint clustering, local mapping, and 3D alignment.
 
-![ComFlow 3D model pipeline](docs/figures/3Dpipelinefig.png)
+![ComFlow 3D model pipeline](../../figures/3Dpipelinefig.png)
 **Inputs:** spatial transcriptomics (ST) datasets, the number of cell types/regions.
 
 **Outputs:** updated coordinates
