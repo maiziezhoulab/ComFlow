@@ -1,14 +1,8 @@
-import csv
+
 import pandas as pd 
 import os.path as osp
 import numpy as np
-import sys
-import pickle
-
-directory_evaluation_path = '/home/xiem6/0Functions'
-directory_evaluation_path = '/maiziezhou_lab/manfeifei/0Projects/localOT'
-sys.path.append(directory_evaluation_path)
-import evaluation_visual
+import comflow as cf
 import loading
 import os.path as osp
 import pandas as pd
@@ -51,7 +45,7 @@ def cal_other10_ari(rounds_to_run, pair_index, method_path, method, localDname):
             df = pd.read_csv(osp.join(input, method_path, str(round),  method+ '_'+dataN + '_aligned_coordinates_colors.csv'))
             alignment = get_pi(index, dataN, df)
             # alignment=PIs[indexR][index]
-            arI = evaluation_visual.compute_alignment_ari(s1, s2, alignment)
+            arI = cf.pl.compute_alignment_ari(s1, s2, alignment)
             print(arI)
             ari_10.append(arI)
             indexR += 1
@@ -95,7 +89,7 @@ def cal_1_ari(pair_index, method_path, method, localDname):
         df = pd.read_csv(osp.join(method_path, method+ '_'+dataN+ '_aligned_coordinates_colors.csv'))
         alignment = get_pi(index, dataN, df)
         # alignment=PIs[index]
-        arI = evaluation_visual.compute_alignment_ari(s1, s2, alignment)
+        arI = cf.pl.compute_alignment_ari(s1, s2, alignment)
         print(arI)
         sub_ari.append(arI) # list of average
     return sub_ari
@@ -153,7 +147,7 @@ def cal_other10_GEcoor(rounds_to_run, pair_index, method_path, method, localDnam
             df = pd.read_csv(osp.join(input, method_path, str(round),  method+ '_'+dataN + '_aligned_coordinates_colors.csv'))
             alignment = get_pi(index, dataN, df)
             # alignment=PIs[indexR][index]
-            GEcoor = evaluation_visual.cal_GEcoor(s1, s2, alignment)
+            GEcoor = cf.pl.cal_GEcoor(s1, s2, alignment)
             GEcoor_10.append(GEcoor)
             sub_GEcoor[-1].extend(GEcoor)
             indexR += 1
@@ -191,7 +185,7 @@ def cal_1_GEcoor(pair_index, method_path, method, localDname):
         # alignment=PIs[index]
         df = pd.read_csv(osp.join(method_path, method+ '_'+dataN+ '_aligned_coordinates_colors.csv'))
         alignment = get_pi(index, dataN, df)
-        GEcoor = evaluation_visual.cal_GEcoor(s1, s2, alignment) # pearson correlation coefficient
+        GEcoor = cf.pl.cal_GEcoor(s1, s2, alignment) # pearson correlation coefficient
         sub_GEcoor.append(GEcoor) # list of average
     return sub_GEcoor
 
@@ -223,9 +217,9 @@ def cal_other10_lba(rounds_to_run, index, lba_index, method_path, method, localD
         alignment = get_pi(index, dataN, df)
         # alignment=PIs[INDEX][index]
         if len(lba_index) == 1:
-            lba = evaluation_visual.cal_layer_based_alignment_result_mHypothalamus(alignment, s1, s2)
+            lba = cf.pl.cal_layer_based_alignment_result_mHypothalamus(alignment, s1, s2)
         else:
-            lba = evaluation_visual.cal_layer_based_alignment_result(alignment, s1, s2)
+            lba = cf.pl.cal_layer_based_alignment_result(alignment, s1, s2)
         lba = [element/s1.shape[0] for element in lba]  
         lba_10.append(lba)
     transposed_lba = list(map(list, zip(*lba_10)))
@@ -268,9 +262,9 @@ def cal_1_lba(index, lba_index, method_path, method, localDname):
     alignment = get_pi(index, dataN, df)
     # alignment=PIs[index]
     if len(lba_index) == 1:
-        lba = evaluation_visual.cal_layer_based_alignment_result_mHypothalamus(alignment, s1, s2)
+        lba = cf.pl.cal_layer_based_alignment_result_mHypothalamus(alignment, s1, s2)
     else:
-        lba = evaluation_visual.cal_layer_based_alignment_result(alignment, s1, s2)
+        lba = cf.pl.cal_layer_based_alignment_result(alignment, s1, s2)
     lba = [element/s1.shape[0] for element in lba]  
     sub_lba = lba
     return sub_lba
@@ -300,37 +294,6 @@ local_align = 'localOt_kl_iniPI_paste1' # alignment method in localOT
 local_3D = 'spacel_aD/k1n1' # this is 3D method used in the path of localOT
 methods_to_run  = ['spateo', 'localOT']
 dataN = 'mHypothalamus' # 3D results file name of spateo and localOT
-
-# ### lymph data
-# input_real = '/home/xiem6/0Data/merfish_mouse_brain'
-# #methods_to_run  = ['spateo']
-# methods_to_run  = ['spateo','localOT','moscot','STalign']
-# # methods_to_run  = ['localOT']
-# methods_to_run  = ['moscot']
-# localDname = 'HMlymphNode' # localOT folder name
-# dataN = 'lymph' # this is the data name used in the aligned_coordinates_colors.csv file 
-# lba_index = [0, 1,2,3,4,5,6]
-# lba_index = [0]
-# dataName_Spateo = 'lymph' # this is folder name in the path of Spateo
-# pair_index = range(32)
-# slice_ids_o = range(33)
-# slice_ids = [str(x) for x in slice_ids_o]
-# slices = []
-# for i in range(len(slice_ids)):
-#     slice1 = sc.read(osp.join(input_real, 'merfish_mouse_brain_slice'+slice_ids[i]+'.h5ad'))
-#     slice1.obsm['spatial'] = slice1.obsm['spatial'].to_numpy()[:, :2]
-#     slice1.obs['original_clusters'] = slice1.obs['spa_cluster'].astype('category')
-#     slices.append(slice1)
-
-# ### mHemibrain data
-# input_real = '/maiziezhou_lab/Datasets/ST_datasets/mHypothalamus'
-# data_dir = Path('/maiziezhou_lab/Datasets/ST_datasets/MouseHemibrain/4point2millionCell')
-# input_dir = data_dir / 'split_sections'
-# # Save to a CSV file in the output directory
-# id_file = input_dir / 'section_labels_ccf.csv'
-# # Read the CSV file
-# section_labels_df = pd.read_csv(id_file)
-
 
 # methods_to_run  = ['spateo']
 # methods_to_run  = ['localOT']

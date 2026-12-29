@@ -1,3 +1,5 @@
+  
+
 # ComFlow
 ComFlow: an optimal transport framework for deciphering intra- and intercellular signaling landscapes in 2D and 3D tissue systems
 
@@ -18,11 +20,16 @@ import comflow as cf
 import scanpy as sc
 import pandas as pd
 import numpy as np
-Load a spatial dataset
-(e.g., a Visium dataset)
+```
 
+*Load a spatial dataset*
+(e.g., a Visium dataset)
+```python
 adata = sc.datasets.visium_sge(sample_id='V1_Mouse_Brain_Sagittal_Posterior')
 adata.var_names_make_unique()
+species = "mouse"
+co_exp_ratio = 0.01
+dis_thr = 75
 ```
 *Basic processing*
 ```python
@@ -32,6 +39,7 @@ sc.pp.log1p(adata)
 *Specify ligand-receptor pairs*
 
 ```python
+database_namen= "user_db"
 LR=np.array([['Tgfb1', 'Tgfbr1_Tgfbr2', 'Tgfb_pathway'],['Tgfb2', 'Tgfbr1_Tgfbr2', 'Tgfb_pathway'],['Tgfb3', 'Tgfbr1_Tgfbr2', 'Tgfb_pathway']],dtype=str)
 df_ligrec = pd.DataFrame(data=LR)
 ```
@@ -46,8 +54,8 @@ pathways = cf.pp.downstream_database(DSdatabase=DSdatabaseN)
 
 Use collective optimal transport to construct CCC networks for the ligand-receptor pairs with a spatial distance constraint of 200 (coupling between cells with distance greater than 200 is prohibited). For example, the spot-by-spot matrix for the pair Tgfb1 (ligand) and Tgfbr1_Tgfbr2 (receptor)is stored in adata.obsp['comflow-user_database-Tgfb1-Tgfbr1_Tgfbr2']. The total sent or received signal for each pair is stored in adata.obsm['comflow-user_database-sum-sender'] and adata.obsm['comflow-user_database-sum-receiver'].
 ```python
-cf.tl.spatial_communication(adata,
-    database_name=database_name, df_ligrec=df_filtered, pathways=pathways, co_exp_ratio=co_exp_ratio, dis_thr=dis_thr, heteromeric=True, pathway_sum=True, copy = True)
+cf.tl.spatial_communication(adata,species,
+        database_name=database_name, df_ligrec=df_ligrec, pathways=pathways, co_exp_ratio=co_exp_ratio, dis_thr=dis_thr, heteromeric=True, pathway_sum=True, copy = True)
 ```
 ## Documentation
 See detailed documentation and examples at [https://comflow.readthedocs.io/en/latest/index.html.](https://comflow.readthedocs.io/en/latest/index.html.)

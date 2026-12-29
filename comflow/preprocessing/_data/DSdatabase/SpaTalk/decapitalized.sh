@@ -1,0 +1,1 @@
+sed -i 's/Human/human/g; s/Mouse/mouse/g' 0Softwares/ComFlow/comflow/preprocessing/_data/DSdatabase/SpaTalk/pathways.csv
